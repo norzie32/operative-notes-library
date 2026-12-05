@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b3b3c">
+  <title>General Surgery Operative Notes</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">GENERAL SURGERY</p>
+        <h1>Operative Notes Library</h1>
+      </div>
+      <button id="aboutBtn" class="icon-btn" aria-label="About and safety">i</button>
+    </header>
+
+    <aside class="library" aria-label="Template library">
+      <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Search operations" autocomplete="off"></label>
+      <div id="categoryChips" class="chips" aria-label="Filter categories"></div>
+      <div class="library-heading"><strong id="resultCount"></strong><button id="favouritesOnly" class="text-btn">☆ Favourites</button><button id="newTemplate" class="text-btn">+ New template</button></div>
+      <div id="templateList" class="template-list"></div>
+    </aside>
+
+    <main class="editor" id="editor">
+      <section class="empty-state" id="emptyState">
+        <div class="empty-mark">✚</div>
+        <h2>Select an operation</h2>
+        <p>Choose a template to create an editable operative note.</p>
+      </section>
+
+      <section id="notePanel" class="note-panel" hidden>
+        <div class="note-head">
+          <div><p class="eyebrow" id="noteCategory"></p><h2 id="noteTitle"></h2></div>
+          <button id="favBtn" class="fav-btn" aria-label="Toggle favourite">☆</button>
+        </div>
+        <div class="safety-banner"><strong>Template only.</strong> Verify every statement against the actual operation. Delete anything not performed; never use a default as evidence that an event occurred.</div>
+
+        <form id="noteForm" autocomplete="off">
+          <div class="form-grid">
+            <label class="wide">Name of Operation<input data-field="operation"></label>
+            <fieldset class="wide"><legend>Surgeons</legend>
+              <label>Primary surgeon<input data-field="primarySurgeon"></label>
+              <label>Assistant surgeon(s)<input data-field="assistants"></label>
+            </fieldset>
+            <label class="wide">Incisions<textarea data-field="incision" rows="5"></textarea></label>
+            <label class="wide required"><h3>Operative Findings</h3><textarea data-field="findings" rows="4" placeholder="Enter actual findings"></textarea></label>
+            <label class="wide">Procedure<textarea data-field="procedure" rows="17"></textarea></label>
+            <label class="wide">Post Op orders<textarea data-field="postOp" rows="5" placeholder="Enter the actual orders. Consider monitoring, analgesia, diet, mobilisation, wound or drain care and follow-up as applicable."></textarea></label>
+          </div>
+        </form>
+
+        <div class="verify-box">
+          <label><input id="verifyCheck" type="checkbox"> I have checked this note against the actual operation and removed or corrected every inapplicable statement.</label>
+        </div>
+        <div class="actions">
+          <button id="updateTemplate" class="secondary">Update reusable template</button>
+          <button id="resetBtn" class="secondary">Start new note</button>
+          <button id="copyBtn" class="primary" disabled>Copy verified note</button>
+        </div>
+        <p id="saveStatus" class="save-status" aria-live="polite"></p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="templateDialog">
+    <form id="templateForm" class="form-grid">
+      <h2 id="templateDialogTitle" class="wide"></h2>
+      <p class="wide">Save reusable wording here. Remove case-specific details before saving. Surgeons and operative findings stay in the case draft.</p>
+      <label>Operation<input name="operation" required></label>
+      <label>Category<select name="category"></select></label>
+      <label class="wide">Incisions<textarea name="incision" rows="3"></textarea></label>
+      <label class="wide">Procedure<textarea name="procedure" rows="7"></textarea></label>
+      <label class="wide">Post Op orders<textarea name="postOp" rows="3"></textarea></label>
+      <div class="wide actions">
+        <button type="button" id="cancelTemplate" class="secondary">Cancel</button>
+        <button type="submit" class="primary">Save template</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="aboutDialog">
+    <button id="closeAbout" class="dialog-close" aria-label="Close">×</button>
+    <p class="eyebrow">CLINICAL SAFETY</p>
+    <h2>Use as a drafting aid only</h2>
+    <p>These templates are not a record of what happened. Port sites, technique, sutures, devices, specimens, drains, blood loss, complications and disposition vary by patient, surgeon and institution.</p>
+    <ul>
+      <li>Confirm every field against the contemporaneous operative record.</li>
+      <li>Remove steps that were not performed and add deviations or complications.</li>
+      <li>Follow local documentation policy and consultant preference.</li>
+      <li>Do not enter patient identifiers on a shared device.</li>
+    </ul>
+    <button id="ackAbout" class="primary">I understand</button>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
